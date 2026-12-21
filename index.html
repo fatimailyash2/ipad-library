@@ -1,58 +1,365 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Books</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~* My Books *~</title>
+    <style type="text/css">
+        /* Basic Reset & Y2K Background */
+        body {
+            background-color: #ffd6eb;
+            background-image: -webkit-radial-gradient(#ff99cc 1px, transparent 1px);
+            background-image: radial-gradient(#ff99cc 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: "Comic Sans MS", "Trebuchet MS", Verdana, sans-serif;
+            color: #5c1a43;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Main Y2K Window Container */
+        .window-box {
+            max-width: 600px;
+            margin: 15px auto;
+            background-color: #fff0f7;
+            border: 3px outset #ff85c0;
+            -webkit-box-shadow: 6px 6px 0px #c44d8f;
+            box-shadow: 6px 6px 0px #c44d8f;
+            text-align: left;
+        }
+
+        /* Fake OS Title Bar */
+        .title-bar {
+            background: -webkit-linear-gradient(left, #ff66b2, #99ccff);
+            background: linear-gradient(to right, #ff66b2, #99ccff);
+            color: #ffffff;
+            padding: 6px 10px;
+            font-weight: bold;
+            font-size: 14px;
+            border-bottom: 2px solid #c44d8f;
+            text-shadow: 1px 1px 0px #7a1c52;
+        }
+
+        .window-controls {
+            float: right;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .window-controls span {
+            display: inline-block;
+            background: #ffd6eb;
+            color: #5c1a43;
+            border: 1px outset #ffffff;
+            padding: 0 5px;
+            margin-left: 2px;
+            font-weight: bold;
+            text-shadow: none;
+        }
+
+        /* Scrolling Marquee Bar */
+        .marquee-box {
+            background-color: #ffffff;
+            border-bottom: 2px dashed #ff85c0;
+            padding: 4px;
+            font-size: 12px;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        /* Main Inner Content */
+        .content {
+            padding: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #ff1493;
+            text-shadow: 2px 2px 0px #a6d8ff;
+            margin: 5px 0 10px 0;
+        }
+
+        /* Cute Filter Buttons */
+        .filter-bar {
+            margin: 12px 0 16px 0;
+        }
+
+        .y2k-btn {
+            background: -webkit-linear-gradient(top, #ffffff, #ffc2e0);
+            background: linear-gradient(to bottom, #ffffff, #ffc2e0);
+            border: 2px outset #ff66b2;
+            color: #5c1a43;
+            font-family: "Trebuchet MS", Verdana, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 10px;
+            margin: 3px;
+            cursor: pointer;
+            -webkit-border-radius: 12px;
+            border-radius: 12px;
+            -webkit-appearance: none;
+        }
+
+        .y2k-btn:active, .y2k-btn.active {
+            border-style: inset;
+            background: -webkit-linear-gradient(top, #99ccff, #cce6ff);
+            background: linear-gradient(to bottom, #99ccff, #cce6ff);
+            color: #003366;
+        }
+
+        /* Book List Grid (Uses inline-block for older Safari compatibility) */
+        .book-list {
+            text-align: center;
+            padding: 5px 0;
+        }
+
+        .book-card {
+            display: inline-block;
+            width: 44%;
+            min-width: 190px;
+            margin: 6px;
+            padding: 10px 8px;
+            background-color: #ffffff;
+            border: 2px dotted #ff66b2;
+            -webkit-border-radius: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #5c1a43;
+            font-weight: bold;
+            font-size: 14px;
+            vertical-align: top;
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+            -webkit-transition: background-color 0.2s;
+            transition: background-color 0.2s;
+        }
+
+        .book-card:hover, .book-card:active {
+            background-color: #e6f3ff;
+            border-style: solid;
+            border-color: #66b3ff;
+            color: #004080;
+        }
+
+        .book-icon {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .book-tag {
+            display: inline-block;
+            font-size: 10px;
+            background-color: #ffd6eb;
+            color: #b30059;
+            padding: 1px 6px;
+            margin-top: 5px;
+            -webkit-border-radius: 8px;
+            border-radius: 8px;
+            border: 1px solid #ff99cc;
+        }
+
+        /* Footer & Status Counter */
+        .footer {
+            background-color: #ffe6f2;
+            border-top: 2px solid #ff85c0;
+            padding: 8px 12px;
+            font-size: 11px;
+            color: #802059;
+            text-align: center;
+        }
+
+        /* Sparkle Particle */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 14px;
+            color: #ff1493;
+            z-index: 9999;
+        }
+
+        /* Mobile / Small iPad adjustments */
+        @media screen and (max-width: 480px) {
+            .book-card {
+                width: 92%;
+                min-width: 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>📚 My Books</h1>
+<div class="window-box">
+    <!-- Fake OS Window Header -->
+    <div class="title-bar">
+        <span class="window-controls">
+            <span>_</span><span>□</span><span>X</span>
+        </span>
+        &#9733; C:\My_Documents\My_Books.html
+    </div>
 
-<p>
-<a href="Edexcel IAL Pure Maths 1.pdf">
-Pure Maths 1
-</a>
-<br></br>
-<a href="Edexcel IAL Pure Maths 2.pdf">
-Pure Maths 2
-</a>
-<br></br>
-<a href="Edexcel IAL Pure Maths 3.pdf">
-Pure Maths 3
-</a>
-<br></br>
-<a href="Edexcel IAL Pure Maths 4.pdf">
-Pure Maths 4
-</a>
-<br></br>
-<a href="Fortinet NSE1 Notes.pdf">
-Further Pure Maths 1
-</a>
-<br></br>
-<a href="Fortinet NSE1 Notes.pdf">
-Further Pure Maths 2
-</a>
-<br></br>
-<a href="Fortinet NSE1 Notes.pdf">
-Further Pure Maths 3
-</a>
-<br></br>
-<a href="Fortinet NSE1 Notes.pdf">
-Statistics 1
-</a>
-<br></br>
-<a href="Fortinet NSE1 Notes.pdf">
-Statistics 2
-</a>
-<br></br>
-<a href="Fortinet NSE1 Notes.pdf">
-Mechanics 1
-</a>
-<br></br>
-<a href="Fortinet NSE1 Notes.pdf">
-Mechanics 2
-</a>
-</p>
+    <!-- Classic Scrolling Text -->
+    <div class="marquee-box">
+        <marquee behavior="scroll" direction="left" scrollamount="4">
+            &#10024; Welcome to my digital bookshelf! Click any book below to open the PDF &#10024; Happy studying! &#9829;
+        </marquee>
+    </div>
+
+    <div class="content">
+        <h1>&#128218; My Books &#128218;</h1>
+        <p style="font-size: 12px; margin-top: 0;">~* pick a subject to filter or click a card to read *~</p>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-bar">
+            <button type="button" class="y2k-btn active" onclick="filterBooks('all', this)">All (11)</button>
+            <button type="button" class="y2k-btn" onclick="filterBooks('pure', this)">Pure</button>
+            <button type="button" class="y2k-btn" onclick="filterBooks('further', this)">Further Pure</button>
+            <button type="button" class="y2k-btn" onclick="filterBooks('stats', this)">Stats</button>
+            <button type="button" class="y2k-btn" onclick="filterBooks('mech', this)">Mechanics</button>
+        </div>
+
+        <!-- Book Links -->
+        <div class="book-list" id="bookList">
+            <a class="book-card" data-category="pure" href="Edexcel IAL Pure Maths 1.pdf">
+                <span class="book-icon">&#128215;</span>
+                Pure Maths 1
+                <br><span class="book-tag">Pure Maths</span>
+            </a>
+
+            <a class="book-card" data-category="pure" href="Edexcel IAL Pure Maths 2.pdf">
+                <span class="book-icon">&#128216;</span>
+                Pure Maths 2
+                <br><span class="book-tag">Pure Maths</span>
+            </a>
+
+            <a class="book-card" data-category="pure" href="Edexcel IAL Pure Maths 3.pdf">
+                <span class="book-icon">&#128217;</span>
+                Pure Maths 3
+                <br><span class="book-tag">Pure Maths</span>
+            </a>
+
+            <a class="book-card" data-category="pure" href="Edexcel IAL Pure Maths 4.pdf">
+                <span class="book-icon">&#128213;</span>
+                Pure Maths 4
+                <br><span class="book-tag">Pure Maths</span>
+            </a>
+
+            <a class="book-card" data-category="further" href="Fortinet NSE1 Notes.pdf">
+                <span class="book-icon">&#128211;</span>
+                Further Pure Maths 1
+                <br><span class="book-tag">Further Pure</span>
+            </a>
+
+            <a class="book-card" data-category="further" href="Fortinet NSE1 Notes.pdf">
+                <span class="book-icon">&#128211;</span>
+                Further Pure Maths 2
+                <br><span class="book-tag">Further Pure</span>
+            </a>
+
+            <a class="book-card" data-category="further" href="Fortinet NSE1 Notes.pdf">
+                <span class="book-icon">&#128211;</span>
+                Further Pure Maths 3
+                <br><span class="book-tag">Further Pure</span>
+            </a>
+
+            <a class="book-card" data-category="stats" href="Fortinet NSE1 Notes.pdf">
+                <span class="book-icon">&#128202;</span>
+                Statistics 1
+                <br><span class="book-tag">Statistics</span>
+            </a>
+
+            <a class="book-card" data-category="stats" href="Fortinet NSE1 Notes.pdf">
+                <span class="book-icon">&#128202;</span>
+                Statistics 2
+                <br><span class="book-tag">Statistics</span>
+            </a>
+
+            <a class="book-card" data-category="mech" href="Fortinet NSE1 Notes.pdf">
+                <span class="book-icon">&#9881;</span>
+                Mechanics 1
+                <br><span class="book-tag">Mechanics</span>
+            </a>
+
+            <a class="book-card" data-category="mech" href="Fortinet NSE1 Notes.pdf">
+                <span class="book-icon">&#9881;</span>
+                Mechanics 2
+                <br><span class="book-tag">Mechanics</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <span id="statusText">Showing 11 of 11 books</span> | Made with &#9829; &amp; pixel dust
+    </div>
+</div>
+
+<script type="text/javascript">
+    // Filter books by category (ES5 syntax for old Safari compatibility)
+    function filterBooks(category, clickedBtn) {
+        var cards = document.getElementById("bookList").getElementsByTagName("a");
+        var buttons = document.getElementsByTagName("button");
+        var visibleCount = 0;
+        var i;
+
+        // Update active button style
+        for (i = 0; i < buttons.length; i++) {
+            buttons[i].className = "y2k-btn";
+        }
+        clickedBtn.className = "y2k-btn active";
+
+        // Show or hide book cards
+        for (i = 0; i < cards.length; i++) {
+            var cardCat = cards[i].getAttribute("data-category");
+            if (category === "all" || cardCat === category) {
+                cards[i].style.display = "inline-block";
+                visibleCount++;
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+
+        // Update footer counter
+        document.getElementById("statusText").innerHTML =
+            "Showing " + visibleCount + " of " + cards.length + " books";
+    }
+
+    // Classic Y2K tap/click sparkle effect (works on touchscreens & mice)
+    function spawnSparkle(x, y) {
+        var symbols = ["\u2726", "\u2727", "\u2605", "\u2665"];
+        var colors = ["#ff1493", "#66b3ff", "#ff85c0", "#b366ff"];
+        var el = document.createElement("span");
+        el.className = "sparkle";
+        el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.left = (x - 8) + "px";
+        el.style.top = (y - 8) + "px";
+        document.body.appendChild(el);
+
+        var step = 0;
+        var timer = setInterval(function () {
+            step++;
+            el.style.top = (y - 8 - step * 3) + "px";
+            el.style.opacity = 1 - (step / 12);
+            if (step >= 12) {
+                clearInterval(timer);
+                if (el.parentNode) {
+                    el.parentNode.removeChild(el);
+                }
+            }
+        }, 35);
+    }
+
+    document.addEventListener("click", function (e) {
+        if (e && e.clientX !== undefined) {
+            spawnSparkle(e.clientX, e.clientY);
+        }
+    }, false);
+</script>
 
 </body>
 </html>
